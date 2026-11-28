@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="workbench-token" content="__SESSION_TOKEN__">
+<title>模特换脸工作台</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/readability.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#candidates" aria-label="模特换脸工作台"><span class="brand-icon">m<span>·</span></span><span>模特工作台<small>FACE EDIT STUDIO</small></span></a>
+    <div class="rail-label">工作空间</div>
+    <nav aria-label="工作流程">
+      <button class="nav-item" data-page="assets"><span class="nav-symbol">▦</span>素材与对应<span class="nav-count" id="asset-count">0</span></button>
+      <button class="nav-item active" data-page="candidates"><span class="nav-symbol">◫</span>生成与返修<span class="nav-count" id="person-count">0</span></button>
+      <button class="nav-item" data-page="exports"><span class="nav-symbol">▤</span>复核与导出</button>
+    </nav>
+    <div class="rail-guide"><span class="tiny-label">本次工作流</span><strong>一人一组，逐项选定</strong><p>原图与参考各司其职，选定结果独立保存到PSD。</p><div class="rail-steps"><span>人物对应</span><span>四种效果</span><span>复核交付</span></div></div>
+    <div class="rail-bottom"><button class="nav-item" data-page="settings"><span class="nav-symbol">⚙</span>服务与后台设置</button><div class="background-pill"><i></i>本地后台 · 自动保存</div><span class="version">v0.2.0</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">工作空间<span>/</span><select id="batch-switch" aria-label="选择批次"></select><button class="icon-button" id="new-batch" aria-label="新建批次">＋</button></div><div class="top-actions"><span class="save-status" id="save-status">已保存到本机</span><button class="button quiet" id="queue-toggle">任务队列 <span id="queue-count">0</span></button><button class="button quiet" id="pause-queue">暂停队列</button></div></header>
+    <main id="main"><div class="loading">正在读取本地工作空间…</div></main>
+    <section id="queue-panel" class="queue-panel" hidden aria-label="后台任务队列"></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  </div>
+</div>
+</body></html>
