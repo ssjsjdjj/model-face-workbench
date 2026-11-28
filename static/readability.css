@@ -1,0 +1,14 @@
+/* Keep task labels readable at compact desktop widths. */
+#main .compare-label{font-size:.8125rem;min-height:26px}
+#main .card-footer{font-size:.75rem}
+#main .person-info strong{font-size:.8125rem}
+#main .person-info span,#main .badge{font-size:.75rem}
+#main .subject-meta,#main .check-row,#main .check-row select,#main .hint{font-size:.8125rem}
+#main .mapping-row h3,#main .mapping-row select{font-size:.875rem}
+#main .selected-card span,#main .review-checks textarea{font-size:.8125rem}
+.rail .nav-item,#main .button{font-size:.875rem}
+#main .button.small{font-size:.8125rem}
+#main .text-link{font-size:.75rem}
+@media(max-width:640px){.rail .nav-item{font-size:.8125rem}.compare-label{align-items:flex-start}}
+
+.service-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.setup-steps{padding-left:22px;line-height:1.85;color:var(--muted);font-size:14px}.setup-steps li{margin:9px 0}[hidden]{display:none!important}.card-footer{overflow-wrap:anywhere}
