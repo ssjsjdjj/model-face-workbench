@@ -1,0 +1,63 @@
+模特换脸工作台 · Seedream 开通与密钥说明
+适用版本：v0.2.0；核对日期：2026-11-28
+
+一、注册并开通
+1. 注册或登录火山引擎账号，按官方页面提示完成个人或企业实名认证。
+   官网：https://www.volcengine.com/product/ark
+2. 进入火山方舟，确认控制台左下角的目标项目。
+   在“开通管理”中找到 Seedream 5.5，开通模型服务。
+   直达：https://ark.volcengine.com/region:cn-beijing/openManagement
+3. 按控制台提示检查可用额度、余额及计费状态。是否有免费额度及实际价格以账号页面为准。
+   本工作台不会代你注册账号、同意协议、实名认证、充值或购买套餐。
+
+二、创建 API Key
+1. 保持与开通模型相同的项目，进入“API Key 管理”。
+   直达：https://ark.volcengine.com/region:cn-beijing/apiKey
+2. 点击“创建 API Key”，名称可填“模特换脸工作台”。
+   按控制台实际选项配置该项目、该模型所需的调用权限。
+3. 复制完整的方舟 API Key，在本机工作台的密码框粘贴；不用发送到聊天。
+   工作台使用 API Key Bearer 鉴权，不需要填写云服务 Access Key / Secret Key。
+
+三、填写到工作台
+打开 http://127.0.0.1:8769/#settings ，刷新一次页面以载入 v0.2.0。
+生成接入：火山方舟 Seedream · 自动生成
+图像接口地址：https://ark.cn-beijing.volces.com/api/v3/images/generations
+模型 ID：doubao-seedream-5-5-261028
+Seedream 分辨率：2K
+方舟 API Key：粘贴你刚创建的完整密钥
+点击“保存服务设置”。地址、模型和分辨率已预填，通常只需填密钥。
+已开通的模型可按 Model ID 调用；如果你已有 Seedream 5.5 的推理接入点，也可填写其 Endpoint ID。
+
+四、开始独立生成
+回到“生成与返修”，点击“开始生成本人物四效果”或“开始生成本批四效果”。
+工作台自动串行提交、取回并保存图片，不需要 Codex 协作或手动回填。
+已有通过身份检查的 A 可复用，B/C/D 分别生成；新人物先生成 A，
+在页面完成五官覆盖、姿态及身份复核并选用后，自动放行 B/C/D。
+生成结果仍需逐项人工复核，选定后再导出带蒙版 PSD。
+没有任务时显示“尚未开始”；有任务而无密钥时显示“等待配置密钥”；
+真正发送生成请求后显示“Seedream生成中”，完成后自动展示图片。
+
+五、常见状态
+401：密钥无效或已失效，检查是否复制完整、是否为方舟 API Key。
+403：检查模型是否开通，以及密钥所属项目和权限。
+404：检查模型 ID 或该模型的 Endpoint ID。
+429：达到调用频率或额度限制，按控制台信息处理后再手动重试。
+超时或进程中断：先检查方舟的调用记录，避免重复提交已经计费的生成。
+“参数已齐”只表示本机配置完整，不等于已验证模型权限、余额或生成效果。
+
+六、本机保存方式
+Seedream 密钥单独保存到 data/seedream-key.bin，由当前 Windows 用户的 DPAPI 加密。
+页面状态和任务文件不回显明文；工作台没有把密钥放进下载程序包。
+开发环境也可使用 FACE_WORKBENCH_SEEDREAM_API_KEY 或 ARK_API_KEY 环境变量。
+Seedream 不会使用其他服务的 OPENAI_API_KEY 或通用 API 密钥文件。
+图片以请求中的 Base64 数据发送，无需把原图另行发布成公共链接。
+每个请求最多 10 张输入，包含干净原图、可选的 A 基准及模特参考。
+本地蒙版用于最终合成保护；Seedream 接口不接收通用接口的 mask 文件。
+真实出图在火山方舟完成，本机保留原图、结果、请求编号及复核记录。
+
+官方依据
+快速入门：https://console.volcengine.com/ark/region:cn-beijing/docs/quick-start
+图片 API：https://console.volcengine.com/ark/region:cn-beijing/docs/image-generation-api
+Seedream 5.5：https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5
+
+程序不附带 API Key。接口已通过本机隔离协议测试；实际账号权限、余额及生成质量需使用你自行配置的方舟账号验证。
