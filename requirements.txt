@@ -1,0 +1,4 @@
+Pillow>=10,<13
+numpy>=1.24,<3
+psd-tools==1.25.0
+requests>=2.31,<3

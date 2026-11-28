@@ -1,0 +1,30 @@
+# Runtime state contains user images, private mappings, and encrypted credentials.
+/data/
+.env
+.env.*
+!.env.example
+provider-key.bin
+seedream-key.bin
+*.sqlite3
+*.sqlite3-*
+*.log
+server.json
+启动失败说明.txt
+
+# Python and local environments.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated deliverables and machine files.
+*.psd
+*.psb
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
